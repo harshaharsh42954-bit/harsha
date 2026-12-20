@@ -1,0 +1,6 @@
+{
+  "name": "SMART MEAL",
+  "description": "SMART MEAL ANALYZER — Web-based food image analysis, nutrition estimation, appearance observation, packaged-food label OCR, and daily diet tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART MEAL — Flask Reference App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SMART MEAL</div>
+    <nav class="nav-links">
+      <a href="#foods">Food Reference</a>
+      <a href="#nutrition">Nutrition Calculator</a>
+      <a href="#tracker">Diet Tracker</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>SMART MEAL – Your Smart Food Analysis Companion</h1>
+      <p>Python Flask + SQLite reference implementation for college mini-project evaluation.</p>
+    </section>
+    <section id="nutrition" class="card">
+      <h2>Quick Nutrition Calculator</h2>
+      <div class="row">
+        <select id="foodSelect"></select>
+        <input id="qtyInput" type="number" value="100" min="1" />
+        <button id="calcBtn">Calculate</button>
+      </div>
+      <div id="calcResult" class="result"></div>
+    </section>
+    <section id="tracker" class="card">
+      <h2>Recent Meal Records</h2>
+      <ul id="mealList"></ul>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

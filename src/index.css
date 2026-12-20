@@ -1,0 +1,581 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0b1410;
+    color: #eef4f0;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek emerald range slider for onboarding & filters */
+input[type="range"].chef-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: #1e3328;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].chef-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #10b981;
+  border: 3px solid #ecfdf5;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].chef-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].chef-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #10b981;
+  border: 3px solid #ecfdf5;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes staggerUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(0, 420%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes orbitDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -10px, 0) scale(1.04);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-stagger-1 {
+  animation: staggerUp 440ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+.animate-stagger-2 {
+  animation: staggerUp 460ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+.animate-stagger-3 {
+  animation: staggerUp 480ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.animate-stagger-4 {
+  animation: staggerUp 500ms cubic-bezier(0.16, 1, 0.3, 1) 250ms both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-orbit-drift {
+  animation: orbitDrift 8s ease-in-out infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.btn-spring {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-spring:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.btn-spring:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes aiRingPulse {
+  0%, 100% {
+    transform: scale(0.98);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes floatProduceA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(4deg);
+  }
+}
+
+@keyframes floatProduceB {
+  0%, 100% {
+    transform: translate3d(0, -4px, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes floatProduceC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6px, -11px, 0) rotate(6deg);
+  }
+}
+
+@keyframes particleDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(6px, -16px, 0) scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+@keyframes plateScanBeam {
+  0% {
+    transform: translate3d(0, -120%, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 260%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes welcomePop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spinReverseSlow 20s linear infinite;
+}
+
+.animate-ai-ring {
+  animation: aiRingPulse 3.4s ease-in-out infinite;
+}
+
+.animate-float-a {
+  animation: floatProduceA 5.4s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: floatProduceB 6.2s ease-in-out infinite;
+}
+
+.animate-float-c {
+  animation: floatProduceC 4.9s ease-in-out infinite;
+}
+
+.animate-particle {
+  animation: particleDrift 4.4s ease-in-out infinite;
+}
+
+.animate-plate-scan {
+  animation: plateScanBeam 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-welcome-pop {
+  animation: welcomePop 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* React Bits ScrollFloat styles */
+.scroll-float {
+  overflow: hidden;
+}
+
+.scroll-float--open {
+  overflow: visible;
+  overflow-x: clip;
+}
+
+.scroll-float-text {
+  display: inline-block;
+  line-height: inherit;
+}
+
+.scroll-float-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.scroll-float-char {
+  display: inline-block;
+}
+
+.scroll-float-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* FOODIX AI floating nutrition wheel animations */
+.foodix-stage {
+  perspective: 900px;
+}
+
+@keyframes foodixFloat3D {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(6deg) rotateY(-5deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 8px) rotateX(-4deg) rotateY(6deg);
+  }
+}
+
+@keyframes foodixAmbientBreathe {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.62;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+@keyframes foodixPlateDrift {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes foodixOrbitSpinA {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.03);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes foodixOrbitSpinB {
+  0% {
+    transform: rotate(360deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.97);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes foodixScanArc {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes foodixListenRing {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.88;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+@keyframes foodixParticleFloat1 {
+  0%, 100% {
+    transform: translate3d(172px, 24px, 0) rotate(0deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(176px, 16px, 0) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes foodixParticleFloat2 {
+  0%, 100% {
+    transform: translate3d(22px, 34px, 0) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(18px, 26px, 0) rotate(-10deg);
+    opacity: 1;
+  }
+}
+
+@keyframes foodixParticleFloat3 {
+  0%, 100% {
+    transform: translate3d(16px, 166px, 0);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(21px, 158px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes foodixDotPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.foodix-float-3d {
+  animation: foodixFloat3D 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.foodix-ambient-breathe {
+  animation: foodixAmbientBreathe 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.foodix-plate-drift {
+  animation: foodixPlateDrift 42s linear infinite;
+  will-change: transform;
+}
+
+.foodix-plate-spin-fast {
+  animation: foodixPlateDrift 4.8s linear infinite;
+  will-change: transform;
+}
+
+.foodix-orbit-a {
+  animation: foodixOrbitSpinA 20s linear infinite;
+  will-change: transform;
+}
+
+.foodix-orbit-b {
+  animation: foodixOrbitSpinB 15s linear infinite;
+  will-change: transform;
+}
+
+.foodix-orbit-fast-a {
+  animation: foodixOrbitSpinA 3.6s linear infinite;
+  will-change: transform;
+}
+
+.foodix-orbit-fast-b {
+  animation: foodixOrbitSpinB 2.8s linear infinite;
+  will-change: transform;
+}
+
+.foodix-scan-arc {
+  animation: foodixScanArc 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.foodix-listen-ring {
+  animation: foodixListenRing 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.foodix-listen-ring-delay {
+  animation: foodixListenRing 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.85s infinite;
+  will-change: transform, opacity;
+}
+
+.foodix-pulse-fast {
+  animation: foodixListenRing 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.foodix-pulse-fast-delay {
+  animation: foodixListenRing 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.55s infinite;
+  will-change: transform, opacity;
+}
+
+.foodix-wheel-idle {
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.foodix-wheel-hover {
+  transform: scale(1.08);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.foodix-wheel-listening {
+  transform: scale(1.04);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.foodix-wheel-analyzing {
+  transform: scale(1.06);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.foodix-wheel-responding {
+  transform: scale(1.02);
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.foodix-particle-1 {
+  animation: foodixParticleFloat1 4.6s ease-in-out infinite;
+}
+
+.foodix-particle-2 {
+  animation: foodixParticleFloat2 5.4s ease-in-out infinite;
+}
+
+.foodix-particle-3 {
+  animation: foodixParticleFloat3 4.1s ease-in-out infinite;
+}
+
+.foodix-particle-fast-1 {
+  animation: foodixParticleFloat1 1.4s ease-in-out infinite;
+}
+
+.foodix-particle-fast-2 {
+  animation: foodixParticleFloat2 1.6s ease-in-out infinite;
+}
+
+.foodix-particle-fast-3 {
+  animation: foodixParticleFloat3 1.25s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
